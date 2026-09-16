@@ -11,7 +11,6 @@ I build web applications, make random tools, and sometimes contribute to open so
 
 - TypeScript, React, Bun, TanStack Start, Hono
 - PHP, Laravel
-- Python, Oclif, FastAPI
 
 ### 🤝 Let's connect
 
