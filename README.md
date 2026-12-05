@@ -2,10 +2,12 @@
 
 I build web applications, make random tools, and sometimes contribute to open source.
 
+I publish some of my projects on **[@gerardsoftware](https://github.com/gerardsoftware)**.
+
 ### 👽 My alter-egos
 
 - **[@gerardthehuman](https://github.com/gerardthehuman)**, Software Engineer at **[Humanforce](https://github.com/humanforce)**.
-- **[@fastgerard](https://github.com/fastgerard)**, Web Developer at **[FastJobs](https://github.com/fastjobstech)**.
+- 💀 **[@fastgerard](https://github.com/fastgerard)**, Web Developer at **[FastJobs](https://github.com/fastjobstech)**.
 
 ### ⚒️ What I build with
 
