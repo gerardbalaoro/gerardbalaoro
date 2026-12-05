@@ -1,0 +1,14 @@
+agents = ["antigravity", "claude-code", "codex"]
+
+[skills]
+shadcn = {source = "shadcn-ui/ui", path = "skills/shadcn"}
+ui-sdk = {source = "vercel-labs/ui", path = "packages/core/skills/ui-sdk"}
+git-conventions = "gerardbalaoro/skills"
+typescript-standards = "gerardbalaoro/skills"
+writing-documentation = "gerardbalaoro/skills"
+impeccable = "pbakaus/impeccable"
+emil-design-eng = "emilkowalski/skills"
+fix-layout-shift = "emilkowalski/skills"
+break-ui = "emilkowalski/skills"
+mobile-native = "emilkowalski/skills"
+review-animations = "emilkowalski/skills"

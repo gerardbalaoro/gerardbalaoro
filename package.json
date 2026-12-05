@@ -1,0 +1,58 @@
+{
+  "name": "gerardbalaoro",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "pnpm exec vp dev --port 2399",
+    "generate-routes": "tsr generate",
+    "build": "vp build",
+    "preview": "vp preview",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "typecheck": "vp check --no-fmt --no-lint",
+    "prepare": "vp config && arc sync --yes"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@tailwindcss/vite": "^4",
+    "@tanstack/react-devtools": "latest",
+    "@tanstack/react-router": "latest",
+    "@tanstack/react-router-devtools": "latest",
+    "@tanstack/react-start": "latest",
+    "@tanstack/redact": "^0.3.1",
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide": "^1.87.0",
+    "lucide-react": "^1.87.0",
+    "morphicons": "^2.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "@effect/platform-node": "^4.2.0",
+    "@shadcn/lint": "^0.2.5",
+    "@tanstack/devtools-vite": "latest",
+    "@tanstack/router-cli": "^1.167.45",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "agentsrc": "^0.5.0",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "^4.2.0",
+    "typescript": "^7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vite-plus": "1.9.0"
+  }
+}

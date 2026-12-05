@@ -1,0 +1,28 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env*
+.alchemy
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+__unconfig*
+todos.json
+
+# typescript
+*.tsbuildinfo
+
+# agent skills
+.agents/skills/
+.claude/skills/
+.agents/agents.lock
+skills-lock.json
+
+# impeccable runtime artifacts
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
