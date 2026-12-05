@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="g-light" x1="88%" y1="12%" x2="14%" y2="88%">
+      <stop offset="0%" stop-color="#f6feea" />
+      <stop offset="52%" stop-color="#e4fcc0" />
+      <stop offset="100%" stop-color="#c3f974" />
+    </linearGradient>
+    <linearGradient id="g-dark" x1="50%" y1="8%" x2="50%" y2="92%">
+      <stop offset="0%" stop-color="#a3e635" />
+      <stop offset="55%" stop-color="#84d80f" />
+      <stop offset="100%" stop-color="#65b800" />
+    </linearGradient>
+  </defs>
+  <style>
+    .tile { fill: #5a9a06; }
+    .mark { fill: url(#g-light); }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #31500c; }
+      .mark { fill: url(#g-dark); }
+    }
+  </style>
+  <rect class="tile" width="256" height="256" rx="60" />
+  <g transform="translate(62, 62) scale(0.673469)">
+    <path class="mark" d="M196 0v39.2H39.2v117.6h117.6v-39.2H78.4V78.4H196V196H0V0z" />
+  </g>
+</svg>
