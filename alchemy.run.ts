@@ -9,13 +9,14 @@ export default Stack(
   "GerardBalaoro",
   {
     providers: providers(),
-    state: state(),
+    state: state({ workerName: "alchemy" }),
   },
   Effect.gen(function* () {
     const stage = yield* Stage
     const isProd = stage === "prod"
 
     const site = yield* Website.StaticSite("Site", {
+      name: isProd ? "site" : undefined,
       command: "vp run build",
       outdir: "dist/client",
       main: "./src/worker.ts",
