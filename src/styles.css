@@ -1,5 +1,4 @@
-@layer ui-sdk;
-
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -215,24 +214,21 @@
 }
 
 @utility mobile-nav-popover {
-  transform-origin: top right;
-  opacity: 1;
-  transform: scale(1);
+  transform-origin: var(--transform-origin, top right);
   transition:
     opacity 160ms var(--ease-out),
-    transform 160ms var(--ease-out);
+    scale 160ms var(--ease-out);
 
-  @starting-style {
+  &[data-starting-style] {
     opacity: 0;
-    transform: scale(0.95);
+    scale: 0.95;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    transition: opacity 160ms ease;
+    transition-property: opacity;
 
-    @starting-style {
-      opacity: 0;
-      transform: none;
+    &[data-starting-style] {
+      scale: 1;
     }
   }
 }

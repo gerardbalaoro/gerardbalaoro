@@ -2,7 +2,7 @@
 
 - Follow `PRODUCT.md` for copy and scope (no employer history, no blog, no fabricated metrics) and `DESIGN.md` for visual decisions.
 - Keep the 404 page as the catch-all splat route (`src/routes/$.tsx`), never `src/routes/404.tsx`, so Cloudflare `404.html` responses hydrate arbitrary unknown paths without React hydration mismatches.
-- Do not replace the mobile nav popover in `src/components/shell.tsx` with `@ui-sdk/react/menu`; it dynamically loads `sheet-presentation` on mobile viewports and breaks first-load taps.
+- Keep the mobile navigation trigger visible during hydration. Enable it when the menu code is ready.
 - `@tanstack/redact` renders synchronously; avoid code that relies on React's async concurrent scheduler.
 
 <!--VITE PLUS START-->

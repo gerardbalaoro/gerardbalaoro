@@ -1,6 +1,5 @@
 import cloudflare from "@cloudflare/oxlint-config/vite-plus"
 import tailwindcss from "@tailwindcss/vite"
-import { devtools } from "@tanstack/devtools-vite"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import { redact } from "@tanstack/redact/vite"
 import viteReact from "@vitejs/plugin-react"
@@ -20,7 +19,10 @@ const AgentIgnores = [
   ".windsurf/**",
 ]
 
-export default defineConfig({
+export default defineConfig(({ command, mode, isPreview }) => ({
+  experimental: {
+    bundledDev: command === "serve" && mode !== "test" && !isPreview,
+  },
   staged: {
     "*": "vp check --fix",
   },
@@ -105,7 +107,6 @@ export default defineConfig({
     noExternal: true,
   },
   plugins: [
-    devtools(),
     tailwindcss(),
     tanstackStart({
       prerender: {
@@ -120,4 +121,4 @@ export default defineConfig({
     viteReact(),
     redact(),
   ],
-})
+}))
