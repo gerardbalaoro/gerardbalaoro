@@ -3,6 +3,7 @@ import { MorphIcon } from "morphicons/react"
 import { useEffect, useSyncExternalStore } from "react"
 
 import { Button } from "@/components/ui/button"
+import { useIsMobile } from "@/lib/viewport"
 
 export const ThemeColor = {
   light: "#f4f4f0",
@@ -59,22 +60,6 @@ function getNextTheme(theme: Theme): Theme {
   return Themes[(Themes.indexOf(theme) + 1) % Themes.length]
 }
 
-const MobileQuery = "(max-width: 639px)"
-
-function subscribeMobile(onStoreChange: () => void) {
-  const media = window.matchMedia(MobileQuery)
-  media.addEventListener("change", onStoreChange)
-  return () => media.removeEventListener("change", onStoreChange)
-}
-
-function getIsMobileSnapshot() {
-  return window.matchMedia(MobileQuery).matches
-}
-
-function getServerIsMobileSnapshot() {
-  return false
-}
-
 function getThemeIcon(theme: Theme, isMobile: boolean) {
   switch (theme) {
     case "light": {
@@ -95,11 +80,7 @@ export function ThemeCycle() {
     getThemeSnapshot,
     getServerThemeSnapshot
   )
-  const isMobile = useSyncExternalStore(
-    subscribeMobile,
-    getIsMobileSnapshot,
-    getServerIsMobileSnapshot
-  )
+  const isMobile = useIsMobile()
 
   useEffect(() => {
     applyTheme(theme)

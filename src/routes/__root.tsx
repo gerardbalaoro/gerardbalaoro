@@ -1,13 +1,13 @@
 import interLatinWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url"
 import {
+  ClientOnly,
   HeadContent,
   Outlet,
   Scripts,
   createRootRoute,
 } from "@tanstack/react-router"
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
-import { TanStackDevtools } from "@tanstack/react-devtools"
 import type { ReactNode } from "react"
+import { lazy, Suspense } from "react"
 
 import openMonoBoldLatinWoff2 from "@/assets/fonts/openmono/openmono-bold-latin.woff2?url"
 import openMonoLatinWoff2 from "@/assets/fonts/openmono/openmono-regular-latin.woff2?url"
@@ -15,7 +15,9 @@ import { PageScrollProvider } from "@/components/page-scroll"
 import { SiteShell } from "@/components/shell"
 import { ThemeColor } from "@/components/theme"
 import { IsDev } from "@/lib/site"
-import appCss from "@/styles.css?url"
+import "@/styles.css"
+
+const Devtools = lazy(() => import("@/components/devtools"))
 
 const ThemeInitScript = `(function(){try{const t=localStorage.getItem("theme");const d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);document.documentElement.classList.toggle("dark",d);const m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute("content",d?"${ThemeColor.dark}":"${ThemeColor.light}")}}catch{}})()`
 
@@ -64,7 +66,6 @@ export const Route = createRootRoute({
                 crossOrigin: "anonymous" as const,
               },
             ]),
-        { rel: "stylesheet", href: appCss },
       ],
     }
   },
@@ -103,15 +104,13 @@ function RootDocument({ children }: { children: ReactNode }) {
       </head>
       <body>
         <PageScrollProvider>{children}</PageScrollProvider>
-        <TanStackDevtools
-          config={{ position: "bottom-right" }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+        {IsDev && (
+          <ClientOnly>
+            <Suspense fallback={null}>
+              <Devtools />
+            </Suspense>
+          </ClientOnly>
+        )}
         <Scripts />
       </body>
     </html>

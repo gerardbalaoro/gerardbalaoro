@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { cn } from "cn"
-import { ArrowUpRight } from "lucide-react"
+import ArrowUpRight from "lucide-react/icons/arrow-up-right"
 
 import { CommandBlock } from "@/components/command-block"
 import { buttonVariants } from "@/components/ui/button"

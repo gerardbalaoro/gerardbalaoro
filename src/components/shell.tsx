@@ -1,15 +1,28 @@
 import { Link, useRouterState } from "@tanstack/react-router"
-import { cn } from "cn"
-import { Menu, X } from "lucide"
-import { MorphIcon } from "morphicons/react"
+import MenuIcon from "lucide-react/icons/menu"
 import type { ReactNode } from "react"
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { lazy, Suspense, useLayoutEffect, useRef } from "react"
 
 import { usePageScroll } from "@/components/page-scroll"
 import { ThemeCycle } from "@/components/theme"
 import { Button } from "@/components/ui/button"
 import { Domains } from "@/lib/domains"
 import { Sites, useIsSoftwareHost, useSameOriginNav } from "@/lib/site"
+import { useIsMobile } from "@/lib/viewport"
+
+const MobileNavigation = lazy(() => import("@/components/mobile-navigation"))
+const MobileNavFallback = (
+  <Button
+    type="button"
+    variant="ghost"
+    size="icon"
+    aria-label="Open navigation menu"
+    aria-haspopup="menu"
+    disabled
+  >
+    <MenuIcon size={16} aria-hidden="true" />
+  </Button>
+)
 
 const NavClass = {
   active: "whitespace-nowrap py-1 text-foreground",
@@ -36,6 +49,7 @@ function BrandIcon({ className }: { className?: string }) {
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const useClientNav = useSameOriginNav()
+  const isMobile = useIsMobile()
   const isSoftwareHost = useIsSoftwareHost()
   const pathname = useRouterState({
     select: (router) => router.location.pathname,
@@ -47,57 +61,25 @@ export function SiteShell({ children }: { children: ReactNode }) {
     isSoftware || (!isPersonal && isSoftwareHost) ? "software" : "personal"
   const personalHref = activeSite === "personal" ? "/" : Sites.personal.url
   const softwareHref = activeSite === "software" ? "/" : Sites.software.url
+  const mobileLinks = [
+    {
+      to: "/",
+      href: personalHref,
+      isCurrent: isPersonal,
+      label: "Who I Am",
+    },
+    {
+      to: "/software",
+      href: softwareHref,
+      isCurrent: isSoftware,
+      label: "What I Built",
+    },
+  ] as const
   const { isHidden, isScrolled } = usePageScroll()
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [prevHidden, setPrevHidden] = useState(isHidden)
-  const [prevPathname, setPrevPathname] = useState(pathname)
-  if (isHidden !== prevHidden) {
-    setPrevHidden(isHidden)
-    if (isHidden && menuOpen) {
-      setMenuOpen(false)
-    }
-  }
-  if (pathname !== prevPathname) {
-    setPrevPathname(pathname)
-    if (menuOpen) {
-      setMenuOpen(false)
-    }
-  }
   const navRef = useRef<HTMLElement>(null)
-  const menuContainerRef = useRef<HTMLDivElement>(null)
-  const menuTriggerRef = useRef<HTMLButtonElement>(null)
   const indicatorRef = useRef<HTMLSpanElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const hasMeasuredRef = useRef(false)
-
-  useEffect(() => {
-    if (!menuOpen) {
-      return
-    }
-
-    function handlePointerDown(event: PointerEvent) {
-      if (
-        menuContainerRef.current &&
-        !event.composedPath().includes(menuContainerRef.current)
-      ) {
-        setMenuOpen(false)
-      }
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenuOpen(false)
-        menuTriggerRef.current?.focus()
-      }
-    }
-
-    document.addEventListener("pointerdown", handlePointerDown)
-    document.addEventListener("keydown", handleKeyDown)
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown)
-      document.removeEventListener("keydown", handleKeyDown)
-    }
-  }, [menuOpen])
 
   useLayoutEffect(() => {
     const nav = navRef.current
@@ -249,92 +231,19 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
           <div className="flex items-center justify-end gap-1 lg:col-start-3">
             <ThemeCycle />
-            <div ref={menuContainerRef} className="relative sm:hidden">
-              <Button
-                ref={menuTriggerRef}
-                type="button"
-                variant="ghost"
-                size="icon"
-                aria-label={
-                  menuOpen ? "Close navigation menu" : "Open navigation menu"
-                }
-                aria-expanded={menuOpen}
-                aria-controls="mobile-nav-menu"
-                onClick={() => setMenuOpen((open) => !open)}
-              >
-                <MorphIcon
-                  icon={menuOpen ? X : Menu}
-                  size={16}
-                  reducedMotion="user"
-                />
-              </Button>
-              {menuOpen ? (
-                <nav
-                  id="mobile-nav-menu"
-                  aria-label="Mobile navigation"
-                  className="absolute top-full right-0 z-30 mt-2 flex min-w-44 mobile-nav-popover flex-col bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-border"
-                >
-                  {useClientNav ? (
-                    <>
-                      <Link
-                        to="/"
-                        aria-current={isPersonal ? "page" : undefined}
-                        onClick={() => setMenuOpen(false)}
-                        className={cn(
-                          "px-2.5 py-2 type-navigation transition-colors duration-160 ease-(--ease-out) hover:bg-accent hover:text-accent-foreground active:bg-accent active:text-accent-foreground",
-                          isPersonal
-                            ? "text-foreground underline decoration-ring underline-offset-4"
-                            : "text-muted-foreground"
-                        )}
-                      >
-                        Who I Am
-                      </Link>
-                      <Link
-                        to="/software"
-                        aria-current={isSoftware ? "page" : undefined}
-                        onClick={() => setMenuOpen(false)}
-                        className={cn(
-                          "px-2.5 py-2 type-navigation transition-colors duration-160 ease-(--ease-out) hover:bg-accent hover:text-accent-foreground active:bg-accent active:text-accent-foreground",
-                          isSoftware
-                            ? "text-foreground underline decoration-ring underline-offset-4"
-                            : "text-muted-foreground"
-                        )}
-                      >
-                        What I Built
-                      </Link>
-                    </>
-                  ) : (
-                    <>
-                      <a
-                        href={personalHref}
-                        aria-current={isPersonal ? "page" : undefined}
-                        onClick={() => setMenuOpen(false)}
-                        className={cn(
-                          "px-2.5 py-2 type-navigation transition-colors duration-160 ease-(--ease-out) hover:bg-accent hover:text-accent-foreground active:bg-accent active:text-accent-foreground",
-                          isPersonal
-                            ? "text-foreground underline decoration-ring underline-offset-4"
-                            : "text-muted-foreground"
-                        )}
-                      >
-                        Who I Am
-                      </a>
-                      <a
-                        href={softwareHref}
-                        aria-current={isSoftware ? "page" : undefined}
-                        onClick={() => setMenuOpen(false)}
-                        className={cn(
-                          "px-2.5 py-2 type-navigation transition-colors duration-160 ease-(--ease-out) hover:bg-accent hover:text-accent-foreground active:bg-accent active:text-accent-foreground",
-                          isSoftware
-                            ? "text-foreground underline decoration-ring underline-offset-4"
-                            : "text-muted-foreground"
-                        )}
-                      >
-                        What I Built
-                      </a>
-                    </>
-                  )}
-                </nav>
-              ) : null}
+            <div className="sm:hidden">
+              <Suspense fallback={MobileNavFallback}>
+                {isMobile ? (
+                  <MobileNavigation
+                    isHeaderHidden={isHidden}
+                    pathname={pathname}
+                    links={mobileLinks}
+                    useClientNav={useClientNav}
+                  />
+                ) : (
+                  MobileNavFallback
+                )}
+              </Suspense>
             </div>
           </div>
         </div>

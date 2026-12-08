@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { cn } from "cn"
-import { ArrowLeft } from "lucide-react"
+import ArrowLeft from "lucide-react/icons/arrow-left"
 
 import { buttonVariants } from "@/components/ui/button"
 import { useSameOriginNav } from "@/lib/site"

@@ -122,7 +122,7 @@ Inline editorial and repository links render in `--foreground` underlined with `
 ## Elevation & Shapes
 
 - **Square geometry (`0px` radius):** All buttons, popovers, command rows, cards, and stack cells use `rounded-none`.
-- **Flat surfaces:** Sections and showcase items are flat and separated by rules and whitespace rather than shadowed cards. Only floating menus (`DropdownMenuContent`) use a fine `1px` border ring and subtle shadow.
+- **Flat surfaces:** Rules and whitespace separate flat sections and showcase items. The mobile navigation popover uses a fine `1px` border ring and subtle shadow.
 
 ## Motion & Micro-interaction
 
@@ -134,6 +134,6 @@ Inline editorial and repository links render in `--foreground` underlined with `
 
 - **Buttons (`src/components/ui/button.tsx`):** `ui-sdk` base, `0px` corners, `36px` default (`h-9`) or `40px` hero (`h-10`, `px-5`, `OpenMono` bold) height, `16px` default horizontal padding, `8px` icon gap, outlined muted disabled state.
 - **Command blocks (`src/components/command-block.tsx`):** Recessed `--muted` strip with a `2px` `--ring` left bar and an inline copy button (`Copy` → `Check` confirmation).
-- **Navigation (`src/components/shell.tsx`):** Shared across `gerardbalaoro.dev` and `gerard.software`. Inline links on `sm+` (aligned to column 2 on `lg+`), collapsed into shadcn `DropdownMenu` after `ThemeCycle` on `< sm`.
+- **Navigation (`src/components/shell.tsx`)** is shared across `gerardbalaoro.dev` and `gerard.software`. Inline links appear at `sm` and above and align to column 2 at `lg` and above. At smaller widths, a UI SDK menu opens as a popover below its trigger, next to the theme control.
 - **Theme cycle (`src/components/theme.tsx`):** Cycles `system` → `light` → `dark` with `localStorage` persistence and a pre-paint init script in `src/routes/__root.tsx`.
 - **Icons (`src/components/ui/svgs/`):** Sourced from the shadcn `@svgl` registry. Social icons (`GitHub`, `X`, `LinkedIn`) are monochrome `currentColor`; stack icons (`TypeScript`, `React`, `TanStack`, `Hono`, `PHP`, `Laravel`) render with light/dark variants where provided.
